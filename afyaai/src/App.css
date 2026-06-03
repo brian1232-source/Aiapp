@@ -1,0 +1,105 @@
+/* Global Variables and Shared Styles */
+:root {
+  --primary: #0056b3;
+  --primary-hover: #004494;
+  --primary-light: #eef6ff;
+  --primary-border: #d0e3ff;
+  --text-main: #111827;
+  --text-muted: #4b5563;
+  --text-light: #6b7280;
+  --bg-main: #ffffff;
+  --bg-alt: #f8fafc;
+  --border-light: #e5e7eb;
+  --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* Shared Branding Styles used across Landing and MainApp */
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.brand-icon {
+  color: var(--primary);
+  font-size: 2rem;
+}
+
+.brand-text {
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+}
+
+.brand-highlight {
+  color: var(--primary);
+}
+
+/* Global Styles */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+}
+
+/* Loading Screen Styles */
+.loading-screen {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #ffffff;
+  animation: bgTransition 3s infinite ease-in-out;
+}
+
+.loader-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.loader-logo {
+  font-size: 2.5rem;
+  font-weight: 900;
+  margin: 0;
+  color: #111827;
+  animation: pulse 2s infinite ease-in-out;
+}
+
+.loader-logo span {
+  color: #0056b3;
+}
+
+.loader-bar {
+  width: 150px;
+  height: 4px;
+  background: #f3f4f6;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.loader-progress {
+  width: 50%;
+  height: 100%;
+  background: #0056b3;
+  animation: loading 1.5s infinite ease-in-out;
+}
+
+@keyframes loading {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes bgTransition {
+  0%, 100% { background-color: #ffffff; }
+  50% { background-color: #f0f7ff; }
+}
